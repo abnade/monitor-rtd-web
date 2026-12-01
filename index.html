@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0b1423"><title>Monitor RTD · Medicamentos · Diagnóstico BLE Android</title>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0b1423"><title>Monitor RTD · Medicamentos · Reconexión BLE v0.3</title>
 <style>
 :root{font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#ecf2fb;background:#0b1423}*{box-sizing:border-box}body{margin:0;padding:env(safe-area-inset-top) 16px 42px;background:linear-gradient(150deg,#0b1423,#15293f);min-height:100vh}main{max-width:680px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:32px 0 20px}h1{font-size:23px;line-height:1.1;margin:0}h2{font-size:17px;margin:0 0 15px}.sub,.muted,small{color:#a7bbd0}.sub{font-size:13px;margin-top:6px}.pill{border-radius:99px;background:#33465b;padding:7px 12px;font-size:12px;white-space:nowrap}.pill.on{color:#adf3e7;background:#0a584f}.card{background:#192b41;border:1px solid #344e65;border-radius:19px;padding:19px;margin:0 0 15px;box-shadow:0 5px 20px #0002}.row{display:flex;gap:10px;align-items:center;justify-content:space-between}.field{margin:12px 0}label{display:block;font-size:13px;color:#b3c6db;margin-bottom:5px;font-weight:650}input,select,textarea{width:100%;border:1px solid #50647c;background:#0f1e30;color:#f0f6ff;padding:12px;border-radius:10px;font:inherit}textarea{min-height:70px;resize:vertical}button{border:0;background:#65e0d0;color:#08242c;border-radius:11px;padding:13px 15px;font-size:15px;font-weight:730;width:100%;margin-top:11px}button.secondary{background:#30465d;color:#f0f6ff}button:disabled{opacity:.5}button.mini{width:auto;font-size:13px;padding:8px 10px;margin:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.big{font-size:52px;font-weight:780;letter-spacing:-2px;margin:8px 0}.green{color:#75edda}.err{color:#ffb8ae;white-space:pre-wrap}.caption{font-size:12px;color:#9ab0c8}.stat{font-size:12px;color:#bed0e3}.log{padding:0;list-style:none;max-height:210px;overflow:auto}.log li{padding:9px 0;border-bottom:1px solid #32485e;font-size:13px}.chart{width:100%;display:block;background:#0e1d30;border-radius:12px}summary{cursor:pointer;font-weight:700}details{margin-top:14px}.footer{font-size:12px;color:#9ab0c8;line-height:1.55}.hidden{display:none!important}.warning{font-size:12px;color:#ffcf9d}.two-buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 </style></head><body><main>
@@ -9,7 +9,7 @@
 <div class="field"><label for="condition">Condición experimental</label><select id="condition"><option value="Ambiente">Ambiente</option><option value="Refrigeración">Refrigeración</option><option value="Congelación">Congelación</option><option value="Calentamiento">Calentamiento</option><option value="Transporte">Transporte</option><option value="Otra">Otra</option></select></div>
 <div class="field"><label for="notes">Observaciones</label><textarea id="notes" placeholder="Descripción de la prueba o ubicación de la sonda"></textarea></div>
 <button id="start">Iniciar sesión</button><button id="stop" class="secondary hidden">Finalizar sesión</button><p id="sessionStatus" class="caption">Configura el medicamento antes de registrar lecturas.</p></section>
-<section class="card"><h2>2. Conexión Bluetooth</h2><div class="row"><strong>Monitor_Temperatura</strong><span id="bleStatus" class="caption">Desconectado</span></div><p class="caption">Diagnóstico Android: se mostrarán todos los dispositivos BLE cercanos, incluidos aquellos sin nombre. Selecciona únicamente el de tu Heltec. Si no se identifica, cancela.</p><button id="connect">Buscar dispositivos BLE (sin filtro)</button><button id="disconnect" class="secondary hidden">Desconectar</button></section>
+<section class="card"><h2>2. Conexión Bluetooth</h2><div class="row"><strong>Monitor_Temperatura</strong><span id="bleStatus" class="caption">Desconectado</span></div><p class="caption">Selecciona tu Heltec (se muestran dispositivos sin nombre). Si se interrumpe la comunicación, la app intentará reconectar hasta 3 veces mientras la página permanezca activa.</p><button id="connect">Buscar dispositivos BLE (sin filtro)</button><button id="reconnect" class="secondary hidden">Reconectar al último dispositivo</button><button id="disconnect" class="secondary hidden">Desconectar</button><p id="linkLog" class="caption" aria-live="polite">Sin conexión · 0 interrupciones</p></section>
 <section class="card"><div class="row"><h2>3. Temperatura actual</h2><span class="caption">Lectura BLE</span></div><div class="big"><span id="temperature">--.--</span><span style="font-size:24px"> °C</span></div><div id="readInfo" class="caption">Sin lecturas</div><div class="grid" style="margin-top:16px"><div><div class="caption">Lecturas guardadas en la sesión</div><strong id="nread">0</strong></div><div><div class="caption">Última lectura</div><strong id="lastTime">—</strong></div></div><canvas id="chart" class="chart" width="600" height="220" style="margin-top:18px"></canvas><p id="sensorError" class="warning"></p></section>
 <section class="card"><div class="row"><h2>4. Registros guardados</h2><strong id="sessionsCount" class="green">0</strong></div><p class="caption">Guardado local en este navegador. Exporta tus datos después de cada sesión.</p><button id="csv" class="secondary">Exportar todas las lecturas CSV</button><button id="sessionsCsv" class="secondary">Exportar sesiones CSV</button><details><summary>Ver sesiones guardadas</summary><ul id="sessionList" class="log"></ul></details><details><summary>Últimas lecturas</summary><ul id="readList" class="log"></ul></details><button id="clear" class="secondary">Eliminar todos los datos locales</button></section>
 <p id="error" class="err" role="alert"></p><p class="footer">Prototipo experimental, no validado para decisiones de calidad, almacenamiento o liberación de medicamentos. La fecha y hora provienen del teléfono. Los datos permanecen solo en el almacenamiento del navegador utilizado y pueden perderse al borrar datos, cambiar dispositivo o reinstalar la app. No es un sistema de registro regulatorio ni sincroniza con un servidor. Exportar CSV es indispensable para mantener una copia.</p>
@@ -19,6 +19,7 @@ const SERVICE='12345678-1234-1234-1234-123456789abc', CHAR='abcd1234-1234-1234-1
 const KEY='monitor_medicamentos_v02';
 const $=id=>document.getElementById(id);
 let db={sessions:[],readings:[]},currentId=null,device=null,characteristic=null,plot=[];
+let manualDisconnect=false, reconnecting=false, retryTimer=null, reconnectAttempt=0, disconnectCount=0, lastPacketAt=0;
 const err=s=>{$('error').textContent=s||''};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(db));return true}catch(e){err('No se pudo guardar localmente: '+e.message+'. Exporta el CSV y libera espacio.');return false}}
 function restore(){try{let o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&Array.isArray(o.sessions)&&Array.isArray(o.readings))db=o}catch(e){err('Error leyendo datos locales: '+e.message)}}
@@ -30,8 +31,40 @@ function render(){ $('sessionsCount').textContent=db.sessions.length;const inSes
 function draw(){const canvas=$('chart'),ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);ctx.fillStyle='#0e1d30';ctx.fillRect(0,0,w,h);ctx.strokeStyle='#324861';ctx.lineWidth=1;for(let i=0;i<4;i++){let y=20+i*(h-40)/3;ctx.beginPath();ctx.moveTo(32,y);ctx.lineTo(w-12,y);ctx.stroke()}
  if(plot.length<2){ctx.fillStyle='#92a9c0';ctx.font='20px sans-serif';ctx.fillText('Esperando datos…',40,h/2);return}
  const v=plot.map(x=>x.temperature),lo=Math.min(...v),hi=Math.max(...v),margin=Math.max(.2,(hi-lo)*.15),min=lo-margin,max=hi+margin;ctx.strokeStyle='#65e0d0';ctx.lineWidth=3;ctx.beginPath();plot.forEach((p,i)=>{let x=32+i*(w-48)/Math.max(1,plot.length-1),y=20+(max-p.temperature)/(max-min)*(h-40);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();ctx.fillStyle='#bad0e1';ctx.font='16px sans-serif';ctx.fillText(max.toFixed(1)+'°',2,18);ctx.fillText(min.toFixed(1)+'°',2,h-5)}
-function connectedUi(yes){$('badge').textContent=yes?'Conectado':'Sin conexión';$('badge').classList.toggle('on',yes);$('connect').classList.toggle('hidden',yes);$('disconnect').classList.toggle('hidden',!yes);$('bleStatus').textContent=yes?'BLE activo':'Desconectado'}
-function dataReceived(view){const msg=new TextDecoder().decode(new Uint8Array(view.buffer,view.byteOffset,view.byteLength)).trim(),now=new Date();$('lastTime').textContent=now.toLocaleTimeString('es-MX');if(msg.startsWith('ERR:')){$('sensorError').textContent='Falla del sensor: '+msg;return}
+function connectedUi(yes){$('badge').textContent=yes?'Conectado':'Sin conexión';$('badge').classList.toggle('on',yes);$('connect').classList.toggle('hidden',yes);$('reconnect').classList.toggle('hidden',yes||!device);$('disconnect').classList.toggle('hidden',!yes);$('bleStatus').textContent=yes?'BLE activo':'Desconectado'}
+function linkMessage(message){$('linkLog').textContent=message+' · '+disconnectCount+' interrupciones'}
+function clearRetry(){if(retryTimer!==null){clearTimeout(retryTimer);retryTimer=null}}
+async function establishConnection(){
+  if(!device)throw new Error('No hay dispositivo seleccionado');
+  const server=await device.gatt.connect();
+  const service=await server.getPrimaryService(SERVICE);
+  const nextCharacteristic=await service.getCharacteristic(CHAR);
+  await nextCharacteristic.startNotifications();
+  nextCharacteristic.addEventListener('characteristicvaluechanged',notification);
+  characteristic=nextCharacteristic;
+  connectedUi(true);
+  reconnectAttempt=0;
+  lastPacketAt=Date.now();
+  linkMessage('Conectado');
+  // La lectura inicial se maneja igual que las notificaciones.
+  try{dataReceived(await characteristic.readValue())}catch(e){linkMessage('Conectado; esperando primera notificación')}
+}
+function scheduleReconnect(){
+  if(manualDisconnect||!device||reconnecting||retryTimer!==null)return;
+  if(reconnectAttempt>=3){linkMessage('Reconexión automática agotada. Pulsa Reconectar');return}
+  const delays=[2000,5000,10000];const delay=delays[reconnectAttempt];
+  retryTimer=setTimeout(async()=>{
+    retryTimer=null;
+    if(manualDisconnect||!device||reconnecting||device.gatt.connected)return;
+    reconnecting=true;reconnectAttempt++;
+    linkMessage('Reconectando ('+reconnectAttempt+'/3)…');
+    try{await establishConnection();err('')}
+    catch(e){connectedUi(false);linkMessage('Reintento fallido: '+(e.message||String(e)))}
+    finally{reconnecting=false}
+    if(!device.gatt.connected)scheduleReconnect();
+  },delay);
+}
+function dataReceived(view){lastPacketAt=Date.now();const msg=new TextDecoder().decode(new Uint8Array(view.buffer,view.byteOffset,view.byteLength)).trim(),now=new Date();$('lastTime').textContent=now.toLocaleTimeString('es-MX');if(msg.startsWith('ERR:')){$('sensorError').textContent='Falla del sensor: '+msg;return}
  const normalized=msg.startsWith('T:')?msg.slice(2):msg;
  // Solo registrar mensajes explícitos de temperatura. No interpretar "Hola" como un número.
  if(!msg.startsWith('T:')){$('readInfo').textContent='Mensaje BLE: '+msg;return}
@@ -41,9 +74,45 @@ function dataReceived(view){const msg=new TextDecoder().decode(new Uint8Array(vi
  if(currentId){const s=db.sessions.find(x=>x.id===currentId);if(s){db.readings.push({session_id:s.id,medicine:s.medicine,lot:s.lot,time:now.toISOString(),temperature_c:t});if(save())render()}}
 }
 function notification(e){dataReceived(e.target.value)}
-function onDisconnect(){try{characteristic?.removeEventListener('characteristicvaluechanged',notification)}catch{}characteristic=null;connectedUi(false);}
-$('connect').onclick=async()=>{err('');if(!navigator.bluetooth){err('Bluetooth web no disponible. Abre esta URL HTTPS en Bluefy, no Safari.');return}try{device=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:[SERVICE]});device.addEventListener('gattserverdisconnected',onDisconnect);const server=await device.gatt.connect();const service=await server.getPrimaryService(SERVICE);characteristic=await service.getCharacteristic(CHAR);characteristic.addEventListener('characteristicvaluechanged',notification);connectedUi(true);dataReceived(await characteristic.readValue());await characteristic.startNotifications()}catch(e){connectedUi(false);err('Fallo de conexión BLE: '+(e.message||String(e)))}};
-$('disconnect').onclick=()=>{if(device?.gatt?.connected)device.gatt.disconnect();else onDisconnect()};
+function onDisconnect(){
+  try{characteristic?.removeEventListener('characteristicvaluechanged',notification)}catch{}
+  characteristic=null;connectedUi(false);
+  if(manualDisconnect){linkMessage('Desconectado por el usuario');return}
+  disconnectCount++;
+  linkMessage('Se perdió la conexión BLE');
+  // Conserva la sesión local y sus lecturas; no inventa mediciones faltantes.
+  scheduleReconnect();
+}
+$('connect').onclick=async()=>{
+  err('');if(!navigator.bluetooth){err('Bluetooth web no disponible. Usa Chrome Android o Bluefy iPhone en HTTPS.');return}
+  manualDisconnect=false;clearRetry();reconnectAttempt=0;
+  try{
+    if(device)device.removeEventListener('gattserverdisconnected',onDisconnect);
+    device=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:[SERVICE]});
+    device.addEventListener('gattserverdisconnected',onDisconnect);
+    await establishConnection();
+  }catch(e){connectedUi(false);err('Fallo de conexión BLE: '+(e.message||String(e)));scheduleReconnect()}
+};
+$('reconnect').onclick=async()=>{
+  if(!device)return;
+  manualDisconnect=false;clearRetry();reconnectAttempt=0;
+  if(reconnecting)return;
+  reconnecting=true;
+  try{await establishConnection();err('')}
+  catch(e){connectedUi(false);err('Reconexión fallida: '+(e.message||String(e)))}
+  finally{reconnecting=false}
+  if(!device.gatt.connected)scheduleReconnect();
+};
+$('disconnect').onclick=()=>{
+  manualDisconnect=true;clearRetry();reconnectAttempt=0;
+  if(device?.gatt?.connected)device.gatt.disconnect();else onDisconnect();
+};
+// Detectar silencio de notificaciones sin confundirlo con desconexión confirmada.
+setInterval(()=>{
+  if(device?.gatt?.connected && lastPacketAt && Date.now()-lastPacketAt>15000){
+    linkMessage('Conectado, pero sin datos recientes (>15 s). Comprueba el ESP32');
+  }
+},5000);
 $('start').onclick=()=>{err('');const medicine=$('med').value.trim(),lot=$('lot').value.trim();if(!medicine||!lot){err('Completa medicamento/muestra y lote/identificador.');return}const id='S-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7);const s={id,medicine,lot,presentation:$('presentation').value.trim(),condition:$('condition').value,notes:$('notes').value.trim(),start:new Date().toISOString(),end:null};db.sessions.push(s);if(save()){currentId=id;plot=[];draw();render()}else db.sessions.pop()};
 $('stop').onclick=()=>{const s=db.sessions.find(x=>x.id===currentId);if(s){s.end=new Date().toISOString();save()}currentId=null;render()};
 $('csv').onclick=()=>download('medicamentos_lecturas_'+new Date().toISOString().slice(0,10)+'.csv',[['sesion_id','medicamento','lote','fecha_hora_iso','temperatura_c'],...db.readings.map(r=>[r.session_id,r.medicine,r.lot,r.time,r.temperature_c])]);
