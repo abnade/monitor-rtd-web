@@ -1,32 +1,54 @@
-<!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0b1423"><title>Monitor RTD · Medicamentos · Compensación lineal provisional v0.9</title>
-<style>
-:root{font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#ecf2fb;background:#0b1423}*{box-sizing:border-box}body{margin:0;padding:env(safe-area-inset-top) 16px 42px;background:linear-gradient(150deg,#0b1423,#15293f);min-height:100vh}main{max-width:680px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:32px 0 20px}h1{font-size:23px;line-height:1.1;margin:0}h2{font-size:17px;margin:0 0 15px}.sub,.muted,small{color:#a7bbd0}.sub{font-size:13px;margin-top:6px}.pill{border-radius:99px;background:#33465b;padding:7px 12px;font-size:12px;white-space:nowrap}.pill.on{color:#adf3e7;background:#0a584f}.card{background:#192b41;border:1px solid #344e65;border-radius:19px;padding:19px;margin:0 0 15px;box-shadow:0 5px 20px #0002}.row{display:flex;gap:10px;align-items:center;justify-content:space-between}.field{margin:12px 0}label{display:block;font-size:13px;color:#b3c6db;margin-bottom:5px;font-weight:650}input,select,textarea{width:100%;border:1px solid #50647c;background:#0f1e30;color:#f0f6ff;padding:12px;border-radius:10px;font:inherit}textarea{min-height:70px;resize:vertical}button{border:0;background:#65e0d0;color:#08242c;border-radius:11px;padding:13px 15px;font-size:15px;font-weight:730;width:100%;margin-top:11px}button.secondary{background:#30465d;color:#f0f6ff}button:disabled{opacity:.5}button.mini{width:auto;font-size:13px;padding:8px 10px;margin:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.big{font-size:52px;font-weight:780;letter-spacing:-2px;margin:8px 0}.green{color:#75edda}.err{color:#ffb8ae;white-space:pre-wrap}.caption{font-size:12px;color:#9ab0c8}.stat{font-size:12px;color:#bed0e3}.log{padding:0;list-style:none;max-height:210px;overflow:auto}.log li{padding:9px 0;border-bottom:1px solid #32485e;font-size:13px}.chart{width:100%;display:block;background:#0e1d30;border-radius:12px}summary{cursor:pointer;font-weight:700}details{margin-top:14px}.footer{font-size:12px;color:#9ab0c8;line-height:1.55}.hidden{display:none!important}.warning{font-size:12px;color:#ffcf9d}.two-buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px}.raw-line{color:#bfd0e2;font-size:15px;margin:6px 0}.raw-line strong{color:#fff}.safety-note{background:#523322;border:1px solid #bf7b3b;border-radius:12px;padding:12px;color:#ffe4bc;font-size:13px;line-height:1.5}.range-flag{display:inline-block;font-size:12px;font-weight:700;color:#ffd6a8;padding-top:5px}.cal-details{font-size:12px;color:#bdcce0;line-height:1.5}.small-heading{font-weight:700;margin:10px 0 4px}
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f4f7fb"><title>Monitor RTD · Beta v0.9.1 · Conexión recordada</title><style>
+:root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Arial,sans-serif;color:#17314a;background:#f4f7fb;font-size:16px}
+*{box-sizing:border-box}body{margin:0;background:#f4f7fb;padding:env(safe-area-inset-top) 15px 42px;min-height:100vh}
+main{max-width:680px;margin:auto}h1{font-size:22px;letter-spacing:-.6px;margin:0}h2{font-size:16px;margin:0 0 14px;letter-spacing:-.2px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:20px 1px 15px}.sub{font-size:12px;color:#64798d;margin-top:4px}
+.pill{border-radius:25px;color:#586b7c;background:#e7edf3;font-size:12px;padding:8px 11px;font-weight:700;white-space:nowrap}.pill.on{background:#dff7ee;color:#137a58}
+.card{border:1px solid #e3eaf1;border-radius:18px;background:white;padding:19px;margin-bottom:13px;box-shadow:0 6px 22px #17314a09}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.caption{font-size:12px;color:#6d8092;line-height:1.45}.muted{color:#637688}label{display:block;font-size:13px;font-weight:650;color:#435a6e;margin:0 0 6px}.field{margin:12px 0}
+input,select,textarea{display:block;width:100%;font:inherit;border:1px solid #d5e0ea;background:#fbfcff;padding:12px;border-radius:10px;color:#1c364c}textarea{min-height:75px;resize:vertical}
+button{font:inherit;font-size:14px;font-weight:700;background:#156caa;color:white;width:100%;border:0;padding:13px 14px;border-radius:11px;margin-top:11px;cursor:pointer}button.secondary{background:#edf3f8;color:#235476}button.mini{width:auto;font-size:12px;padding:8px 10px;margin:0}button:disabled{opacity:.5}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.hidden{display:none!important}.big{font-size:clamp(49px,12vw,72px);font-weight:760;letter-spacing:-3.2px;line-height:1.2;margin:13px 0 7px;color:#123b5c;font-variant-numeric:tabular-nums}.raw-line{font-size:13px;color:#5d7183;margin:5px 0}.raw-line strong{color:#334f66}
+.hero{background:linear-gradient(155deg,#f8fcff,#eaf5fd);border:1px solid #d8e8f5;padding:22px 19px}.eyebrow{font-size:10px;letter-spacing:1.2px;font-weight:800;color:#507a9e;text-transform:uppercase}.target-strip{margin-top:10px;display:inline-flex;gap:7px;align-items:center;background:#e9f1f8;border-radius:8px;padding:8px 10px;font-size:12px;color:#3c617e}.live-status{font-size:12px;color:#b16f25;margin:10px 0 0}.range-flag{display:block;font-size:11px;line-height:1.45;color:#5b7688;padding-top:7px}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.metric{background:#fff;border:1px solid #e0e9f1;border-radius:12px;padding:12px}.metric .caption{display:block;margin-bottom:5px}.metric strong{font-size:18px;font-variant-numeric:tabular-nums}
+.chart{display:block;width:100%;height:auto;background:#0e1d30;border-radius:12px;margin-top:14px}
+.details-panel{border:1px solid #e0e8ef;border-radius:17px;background:#fff;margin-bottom:13px;overflow:hidden}summary{list-style:none;cursor:pointer;font-weight:720;font-size:14px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center}summary::-webkit-details-marker{display:none}summary:after{content:'⌄';font-size:21px;color:#64839a}details[open]>summary:after{content:'⌃'}details>.inner{padding:2px 18px 18px;border-top:1px solid #ebf0f4}
+.warning{font-size:12px;color:#b17b2c}.safety-note{background:#fff8ec;border:1px solid #efdcac;border-radius:11px;padding:12px;color:#82602a;font-size:12px;line-height:1.55}.cal-details{color:#607489;font-size:12px;line-height:1.5}.small-heading{font-weight:750;font-size:13px;margin:12px 0 6px}
+.stat{font-size:12px;color:#56728d}.log{padding:0;list-style:none;max-height:250px;overflow:auto}.log li{padding:9px 0;border-bottom:1px solid #e3eaf0;font-size:12px}.green{color:#17856d}.footer{font-size:11px;color:#73879a;line-height:1.6;padding:4px 3px}.err{font-size:13px;color:#a63d35;white-space:pre-wrap}.two-buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.section-caption{font-size:12px;color:#6d8194;margin:-8px 0 12px}.compact{margin:0}.device-line{font-size:14px;font-weight:750;color:#2e516d}.session-status{color:#536c81;font-size:12px;padding-top:7px;line-height:1.5}.disclaimer{font-size:11px;color:#8b6530;margin-top:10px}.beta-tag{background:#e8eff8;padding:4px 7px;color:#45759d;border-radius:6px;font-size:10px;font-weight:700}
+@media(max-width:360px){.card{padding:15px}.big{font-size:48px}.top h1{font-size:19px}}
 </style></head><body><main>
-<header class="top"><div><h1>◉ Monitor RTD</h1><div class="sub">Medicamentos · PT100 · ESP32-S3</div></div><span id="badge" class="pill">Sin conexión</span></header>
-<section class="card"><h2>1. Configurar sesión</h2><div class="field"><label for="med">Medicamento o muestra *</label><input id="med" placeholder="Ej. Paracetamol" maxlength="120" autocomplete="off"></div>
-<div class="grid"><div class="field"><label for="presentation">Presentación</label><input id="presentation" placeholder="Ej. solución" maxlength="100"></div><div class="field"><label for="lot">Lote / identificador *</label><input id="lot" placeholder="Ej. L-001" maxlength="80"></div></div>
-<div class="field"><label for="condition">Condición experimental</label><select id="condition"><option value="Ambiente">Ambiente</option><option value="Refrigeración">Refrigeración</option><option value="Congelación">Congelación</option><option value="Calentamiento">Calentamiento</option><option value="Transporte">Transporte</option><option value="Otra">Otra</option></select></div>
-<div class="field"><label for="notes">Observaciones</label><textarea id="notes" placeholder="Descripción de la prueba o ubicación de la sonda"></textarea></div>
-<button id="start">Iniciar sesión</button><button id="stop" class="secondary hidden">Finalizar sesión</button><p id="sessionStatus" class="caption">Configura el medicamento antes de registrar lecturas.</p></section>
-<section class="card"><h2>2. Conexión Bluetooth</h2><div class="row"><strong>Monitor_Temperatura</strong><span id="bleStatus" class="caption">Desconectado</span></div><p class="caption">Selecciona tu Heltec (se muestran dispositivos sin nombre). Si se pierde la señal, conserva la sesión y reintenta conectar automáticamente mientras el navegador lo permita. No cierres la pestaña.</p><button id="connect">Buscar dispositivos BLE (sin filtro)</button><button id="reconnect" class="secondary hidden">Reconectar al último dispositivo</button><button id="resume" class="secondary">Recuperar dispositivo autorizado (si disponible)</button><button id="disconnect" class="secondary hidden">Desconectar</button><p id="linkLog" class="caption" aria-live="polite">Sin conexión · 0 interrupciones</p><p id="outageStatus" class="warning">Sin interrupciones pendientes</p></section>
-<section class="card"><h2>3. Compensación lineal y banda objetivo</h2>
-<div class="safety-note"><strong>ESTIMACIÓN LINEAL NO VALIDADA.</strong> Se aplica T estimada = m × T adquirida + b. La pendiente inicial 1.1785 se obtuvo de una única pareja dinámica (−67.80 → −79.90 °C), registrada durante enfriamiento; NO equivale a una calibración. Una corrección continua no demuestra exactitud ±2 °C, ni valida transporte o liberación de medicamentos/plasma. Mantén un registrador calibrado independiente.</div>
-<div class="grid"><div class="field"><label for="slope">Pendiente m (adimensional)</label><input id="slope" type="number" step="0.0001" min="0.5" max="2" value="1.1785" inputmode="decimal"></div><div class="field"><label for="intercept">Desplazamiento b (°C)</label><input id="intercept" type="number" step="0.01" min="-40" max="40" value="0" inputmode="decimal"></div></div>
-<div class="cal-details">La recta sigue mostrando una estimación para cualquier lectura numérica válida recibida por BLE; no elimina los problemas de señal ni garantiza mediciones correctas. El cambio de parámetros se aplica solo a lecturas futuras; no reescribe registros anteriores.</div>
-<div class="field"><label for="calNote">Nota del ajuste</label><input id="calNote" maxlength="160" placeholder="Origen de pendiente y desplazamiento"></div>
-<div class="grid"><div class="field"><label for="target">Objetivo de demostración (°C)</label><input id="target" type="number" step="0.1" value="-70" inputmode="decimal"></div><div class="field"><label for="tolerance">Banda visual ± (°C)</label><input id="tolerance" type="number" step="0.1" min="0.1" max="20" value="2" inputmode="decimal"></div></div>
-<div class="cal-details">La banda objetivo −70 ±2 °C es visual. NO es el error máximo ni la incertidumbre de la medición.</div><button id="saveCal" class="secondary">Guardar pendiente, desplazamiento y banda</button><p id="calSaved" class="caption">Parámetros provisionales</p>
+<header class="top"><div><h1>Monitor RTD <span class="beta-tag">BETA</span></h1><div class="sub">Medicación y plasma · monitoreo experimental</div></div><span id="badge" class="pill">Sin conexión</span></header>
+<section class="card hero" aria-label="Temperatura en vivo"><div class="row"><span class="eyebrow">Temperatura estimada</span><span class="caption">°C</span></div><div class="big"><span id="temperature">--.--</span><span style="font-size:25px;letter-spacing:-1px"> °C</span></div>
+<div class="raw-line">Lectura del sensor: <strong id="rawTemperature">--.-- °C</strong></div><div class="raw-line">Ajuste aplicado: <strong id="offsetShown">—</strong></div><div class="target-strip">Objetivo demo <strong id="targetShown">−70 ±2 °C</strong></div>
+<div id="rangeWarning" class="range-flag">Estimación provisional · no usar para decisiones de transporte.</div><p id="freshStatus" class="live-status" aria-live="polite">Esperando datos BLE</p><div id="readInfo" class="caption">Sin lecturas</div><p id="sensorError" class="warning"></p>
+<div class="metrics"><div class="metric"><span class="caption">Lecturas de la sesión</span><strong id="nread">0</strong></div><div class="metric"><span class="caption">Última lectura</span><strong id="lastTime">—</strong></div></div>
+<canvas id="chart" class="chart" width="600" height="220" aria-label="Tendencia de temperatura adquirida y estimada"></canvas></section>
+<section class="card"><div class="row"><h2>Conectar dispositivo</h2><span id="bleStatus" class="caption">Desconectado</span></div><div class="device-line">◉ Monitor_Temperatura</div>
+<button id="connect">Vincular dispositivo (primera vez)</button><button id="reconnect" class="secondary hidden">Reconectar</button><button id="disconnect" class="secondary hidden">Desconectar</button>
+<div class="session-status" id="linkLog" aria-live="polite">Buscando dispositivo autorizado…</div><div class="caption" id="connectionHelp">Si ya autorizaste esta Heltec, intentaremos conectarla automáticamente. Si no, vincúlala una sola vez.</div></section>
+<section class="card"><h2>Registro de medición</h2><p class="section-caption">Completa dos campos para iniciar el registro.</p>
+<div class="field"><label for="med">Medicamento o muestra *</label><input id="med" placeholder="Ej. Plasma / medicamento" maxlength="120" autocomplete="off"></div>
+<div class="field"><label for="lot">Lote o identificador *</label><input id="lot" placeholder="Ej. L-001" maxlength="80"></div><button id="start">Iniciar registro</button><button id="stop" class="secondary hidden">Finalizar registro</button><p id="sessionStatus" class="session-status">Sin sesión activa</p>
+<details><summary>Más información de la muestra</summary><div class="inner"><div class="field"><label for="presentation">Presentación</label><input id="presentation" placeholder="Ej. solución" maxlength="100"></div><div class="field"><label for="condition">Condición</label><select id="condition"><option value="Ambiente">Ambiente</option><option value="Refrigeración">Refrigeración</option><option value="Congelación">Congelación</option><option value="Calentamiento">Calentamiento</option><option value="Transporte">Transporte</option><option value="Otra">Otra</option></select></div><div class="field"><label for="notes">Observaciones</label><textarea id="notes" placeholder="Observaciones opcionales"></textarea></div></div></details>
 </section>
-<section class="card"><div class="row"><h2>4. Temperatura actual</h2><span class="caption">Lectura BLE</span></div><div class="caption">ESTIMACIÓN LINEAL · NO VALIDADA</div><div class="big"><span id="temperature">--.--</span><span style="font-size:24px"> °C</span></div><div class="raw-line">Adquirida (sin corrección): <strong id="rawTemperature">--.-- °C</strong></div><div class="raw-line">Corrección aplicada: <strong id="offsetShown">—</strong></div><div class="raw-line">Objetivo: <strong id="targetShown">−70 ±2 °C</strong></div><div id="rangeWarning" class="range-flag">No usar para decisiones de transporte</div><p id="freshStatus" class="warning" aria-live="polite">SIN DATOS EN VIVO · esperando BLE</p><div id="readInfo" class="caption">Sin lecturas</div><div class="grid" style="margin-top:16px"><div><div class="caption">Lecturas guardadas en la sesión</div><strong id="nread">0</strong></div><div><div class="caption">Última lectura</div><strong id="lastTime">—</strong></div></div><canvas id="chart" class="chart" width="600" height="220" style="margin-top:18px"></canvas><p id="sensorError" class="warning"></p></section>
-<section class="card"><div class="row"><h2>5. Registros guardados</h2><strong id="sessionsCount" class="green">0</strong></div><p class="caption">Sesiones y lecturas guardadas localmente, también después de reconectar o recargar. Exporta el CSV como respaldo.</p><button id="csv" class="secondary">Exportar todas las lecturas CSV</button><button id="sessionsCsv" class="secondary">Exportar sesiones CSV</button><button id="outagesCsv" class="secondary">Exportar interrupciones CSV</button><details><summary>Ver sesiones guardadas</summary><ul id="sessionList" class="log"></ul></details><details><summary>Últimas lecturas</summary><ul id="readList" class="log"></ul></details><button id="clear" class="secondary">Eliminar todos los datos locales</button></section>
-<p id="error" class="err" role="alert"></p><p class="footer">Una página web en segundo plano puede dejar de reconectar: mantenla visible. Los valores ausentes durante una desconexión no se recuperan del ESP32. La recta y la banda ±2 °C son parámetros experimentales provisionales, sin validación metrológica: no representan exactitud ni incertidumbre del equipo. Prototipo experimental, no validado para decisiones de calidad, almacenamiento o liberación de medicamentos. La fecha y hora provienen del teléfono. Los datos permanecen solo en el almacenamiento del navegador utilizado y pueden perderse al borrar datos, cambiar dispositivo o reinstalar la app. No es un sistema de registro regulatorio ni sincroniza con un servidor. Exportar CSV es indispensable para mantener una copia.</p>
+<section class="card"><div class="row"><h2>Historial</h2><span class="caption"><strong id="sessionsCount">0</strong> sesiones</span></div><p class="section-caption">Guarda la sesión en este celular. Exporta una copia antes de borrar el navegador.</p><button id="csv">Exportar temperaturas CSV</button><details><summary>Ver registros</summary><div class="inner"><p class="small-heading">Sesiones anteriores</p><ul id="sessionList" class="log"></ul><p class="small-heading">Últimas mediciones</p><ul id="readList" class="log"></ul></div></details></section>
+<details class="details-panel" id="advanced"><summary>Configuración avanzada</summary><div class="inner"><div class="safety-note"><strong>Compensación experimental, no validada.</strong> La temperatura estimada se calcula con una recta a partir de comparaciones preliminares con el Fluke. La banda ±2 °C es una meta visual, no la exactitud del equipo. Mantén la referencia calibrada independiente para transportar plasma o medicamentos.</div>
+<h2 style="margin-top:18px">Calibración lineal</h2><div class="grid"><div class="field"><label for="slope">Pendiente (m)</label><input id="slope" type="number" step="0.000001" min="0.5" max="2" value="1.060235" inputmode="decimal"></div><div class="field"><label for="intercept">Desplazamiento b (°C)</label><input id="intercept" type="number" step="0.00001" min="-40" max="40" value="-0.02664" inputmode="decimal"></div></div>
+<div class="cal-details">Fórmula: temperatura estimada = pendiente × temperatura adquirida + desplazamiento. Los cambios afectan solo mediciones futuras, no los históricos.</div>
+<div class="grid"><div class="field"><label for="target">Objetivo visual (°C)</label><input id="target" type="number" step="0.1" value="-70" inputmode="decimal"></div><div class="field"><label for="tolerance">Banda visual ± (°C)</label><input id="tolerance" type="number" step="0.1" min="0.1" max="20" value="2" inputmode="decimal"></div></div>
+<div class="field"><label for="calNote">Nota del ajuste</label><input id="calNote" maxlength="160" placeholder="Origen de los valores"></div><button id="saveCal" class="secondary">Guardar ajuste</button><p id="calSaved" class="caption">Parámetros provisionales</p>
+<h2 style="margin-top:18px">Diagnóstico y soporte</h2><button id="resume" class="secondary">Recuperar dispositivo autorizado</button><p id="outageStatus" class="warning">Sin interrupciones pendientes</p><button id="sessionsCsv" class="secondary">Exportar sesiones CSV</button><button id="outagesCsv" class="secondary">Exportar interrupciones CSV</button>
+<details><summary>Zona de mantenimiento</summary><div class="inner"><button id="clear" class="secondary">Eliminar todos los datos locales</button></div></details>
+</div></details>
+<p id="error" class="err" role="alert"></p><p class="footer">Versión beta de evaluación · almacenamiento local del navegador. Reconexión automática mientras la página permanezca activa, sujeta a restricciones del sistema operativo. No se recuperan las lecturas que nunca llegaron por BLE. Exporta el CSV como respaldo. Prototipo no validado para control de calidad, conservación o liberación de medicamentos y plasma.</p>
 </main><script>
 'use strict';
 const SERVICE='12345678-1234-1234-1234-123456789abc', CHAR='abcd1234-1234-1234-1234-123456789abc';
-const KEY='monitor_medicamentos_v02', CALKEY='monitor_rtd_cal_v09';
+const KEY='monitor_medicamentos_v02', CALKEY='monitor_rtd_cal_v09_beta';
+const DEVICEKEY='monitor_rtd_ble_device_id_v091', AUTO_KEY='monitor_rtd_ble_autoconectar_v091';
 const FRESH_LIMIT_MS=15000;
-const DEFAULT_CAL={slope:1.1785,intercept:0,target:-70,tolerance:2,note:'Recta desde una pareja durante enfriamiento; NO validada',method:'lineal_provisional_v09'};
+const DEFAULT_CAL={slope:1.060235,intercept:-0.02664,target:-70,tolerance:2,note:'Recta provisional: dos comparaciones no simultáneas; verificar frente al Fluke',method:'lineal_provisional_v09_beta'};
 let cal={...DEFAULT_CAL};
 function finiteNumber(v){if(String(v).trim()==='')return null;const n=Number(v);return Number.isFinite(n)?n:null}
 function formatOffset(n){return (n>=0?'+':'')+n.toFixed(2)+' °C'}
@@ -51,12 +73,60 @@ function render(){ $('sessionsCount').textContent=db.sessions.length;const inSes
 function draw(){const canvas=$('chart'),ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);ctx.fillStyle='#0e1d30';ctx.fillRect(0,0,w,h);ctx.strokeStyle='#324861';ctx.lineWidth=1;for(let i=0;i<4;i++){let y=20+i*(h-40)/3;ctx.beginPath();ctx.moveTo(32,y);ctx.lineTo(w-12,y);ctx.stroke()}
  if(plot.length<2){ctx.fillStyle='#92a9c0';ctx.font='20px sans-serif';ctx.fillText('Esperando datos…',40,h/2);return}
  const v=plot.map(x=>x.temperature).filter(Number.isFinite);if(v.length<2){ctx.fillStyle='#92a9c0';ctx.font='16px sans-serif';ctx.fillText('Sin suficientes lecturas compensadas',24,h/2);return}const lo=Math.min(...v),hi=Math.max(...v),margin=Math.max(.2,(hi-lo)*.15),min=lo-margin,max=hi+margin;ctx.strokeStyle='#65e0d0';ctx.lineWidth=3;ctx.beginPath();plot.forEach((p,i)=>{let x=32+i*(w-48)/Math.max(1,plot.length-1),y=20+(max-p.temperature)/(max-min)*(h-40);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();if(plot.some(p=>Number.isFinite(p.raw))){const rawV=plot.map(p=>p.raw).filter(Number.isFinite);const totalV=[...v,...rawV],min2=Math.min(...totalV)-.6,max2=Math.max(...totalV)+.6;ctx.clearRect(0,0,w,h);ctx.fillStyle='#0e1d30';ctx.fillRect(0,0,w,h);for(let i=0;i<4;i++){let y=20+i*(h-40)/3;ctx.strokeStyle='#324861';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(32,y);ctx.lineTo(w-12,y);ctx.stroke()}for(const [name,color] of [['raw','#97aec8'],['temperature','#65e0d0']]){ctx.strokeStyle=color;ctx.lineWidth=name==='raw'?2:3;ctx.beginPath();let started=false;plot.forEach((p,i)=>{let temp=p[name];if(!Number.isFinite(temp)){started=false;return;}const x=32+i*(w-48)/Math.max(1,plot.length-1),y=20+(max2-temp)/(max2-min2)*(h-40);started?ctx.lineTo(x,y):ctx.moveTo(x,y);started=true});ctx.stroke()}ctx.fillStyle='#bad0e1';ctx.font='16px sans-serif';ctx.fillText('Adquirida (gris) / estimada (verde)',38,17);return}ctx.fillStyle='#bad0e1';ctx.font='16px sans-serif';ctx.fillText(max.toFixed(1)+'°',2,18);ctx.fillText(min.toFixed(1)+'°',2,h-5)}
-function connectedUi(yes){$('badge').textContent=yes?'Conectado':'Sin conexión';$('badge').classList.toggle('on',yes);$('connect').classList.toggle('hidden',yes);$('reconnect').classList.toggle('hidden',yes||!device);$('disconnect').classList.toggle('hidden',!yes);$('bleStatus').textContent=yes?'BLE activo':'Desconectado'}
+function connectedUi(yes){$('badge').textContent=yes?'Conectado':'Sin conexión';$('badge').classList.toggle('on',yes);$('connect').classList.toggle('hidden',yes);$('reconnect').classList.toggle('hidden',yes||!device);$('disconnect').classList.toggle('hidden',!yes);$('bleStatus').textContent=yes?'BLE activo':'Desconectado';$('connect').textContent=device?'Elegir otro dispositivo':'Vincular dispositivo (primera vez)'}
 function linkMessage(message){$('linkLog').textContent=message+' · '+disconnectCount+' interrupciones'}
 function updateOutage(){if(outageStart){$('outageStatus').textContent='Interrupción desde '+new Date(outageStart).toLocaleString('es-MX')+'; se conservan los datos y la sesión.';}else{$('outageStatus').textContent='Sin interrupción activa';}}
 function beginOutage(reason){if(!outageStart){outageStart=new Date().toISOString();db.outages.push({session_id:currentId,start:outageStart,end:null,reason:reason||'BLE desconectado'});disconnectCount++;save();}updateOutage()}
 function endOutage(){if(!outageStart)return;const item=db.outages.find(x=>x.start===outageStart&&!x.end);if(item)item.end=new Date().toISOString();outageStart=null;save();updateOutage()}
 function clearRetry(){if(retryTimer!==null){clearTimeout(retryTimer);retryTimer=null}}
+// Solo recupera dispositivos que el usuario autorizó previamente para este sitio.
+// No es posible saltarse el selector de permisos BLE en la primera vinculación.
+let automaticRecoveryInProgress=false;
+function attachDevice(next){
+  if(device&&device!==next)device.removeEventListener('gattserverdisconnected',onDisconnect);
+  device=next;
+  device.removeEventListener('gattserverdisconnected',onDisconnect);
+  device.addEventListener('gattserverdisconnected',onDisconnect);
+  if(device.id){try{localStorage.setItem(DEVICEKEY,device.id)}catch{}}
+  connectedUi(!!device.gatt?.connected);
+}
+async function recoverAuthorizedDevice({silent=false}={}){
+  if(!navigator.bluetooth||typeof navigator.bluetooth.getDevices!=='function'){
+    if(!silent)err('Este navegador no admite recuperar un dispositivo autorizado. Usa Vincular dispositivo.');
+    linkMessage('Reconexión automática al reabrir: no compatible con este navegador');
+    return false;
+  }
+  if(device?.gatt?.connected)return true;
+  if(automaticRecoveryInProgress||reconnecting)return false;
+  automaticRecoveryInProgress=true;
+  try{
+    const permitted=await navigator.bluetooth.getDevices();
+    const rememberedId=localStorage.getItem(DEVICEKEY);
+    let chosen=permitted.find(d=>rememberedId&&d.id===rememberedId)
+      ||permitted.find(d=>d.name==='Monitor_Temperatura')
+      ||(permitted.length===1?permitted[0]:null);
+    // Si hay varios autorizados sin identificar, no conectamos a uno al azar.
+    if(!chosen){
+      if(!silent)err(permitted.length?'Hay varios dispositivos autorizados sin identificar. Selecciona la Heltec una vez.':'Vincula la Heltec una vez para conceder acceso BLE.');
+      linkMessage(permitted.length?'Elige la Heltec una vez':'Primera vinculación pendiente');
+      return false;
+    }
+    manualDisconnect=false;
+    attachDevice(chosen);
+    linkMessage('Reconectando dispositivo autorizado…');
+    try{await establishConnection();err('');return true}
+    catch(e){
+      connectedUi(false);beginOutage('Recuperación BLE pendiente');
+      linkMessage('Sin señal; se reintentará al volver al alcance');
+      scheduleReconnect();
+      if(!silent)err('El dispositivo está autorizado, pero no disponible: '+(e.message||String(e)));
+      return false;
+    }
+  }catch(e){
+    if(!silent)err('No fue posible recuperar permisos BLE: '+(e.message||String(e)));
+    linkMessage('No se pudo recuperar el permiso BLE');return false;
+  }finally{automaticRecoveryInProgress=false}
+}
 async function establishConnection(){
   if(!device)throw new Error('No hay dispositivo seleccionado');
   const server=await device.gatt.connect();
@@ -95,7 +165,7 @@ function dataReceived(view,record=true){lastPacketAt=Date.now();const msg=new Te
  // Solo registrar mensajes explícitos de temperatura. No interpretar "Hola" como un número.
  if(!msg.startsWith('T:')){$('readInfo').textContent='Mensaje BLE: '+msg;return}
  const t=Number(normalized);if(!Number.isFinite(t)||t < -200 || t > 850){$('sensorError').textContent='Lectura descartada: '+msg;return}
- $('sensorError').textContent='';if(record){lastValidTemperatureAt=Date.now();$('freshStatus').textContent='LECTURA EN VIVO · recepción reciente';}else{$('freshStatus').textContent='LECTURA INICIAL · pendiente de notificaciones';}const result=compensate(t),estimated=result.estimated,correction=result.correction,withinBand=estimated!==null&&Math.abs(estimated-cal.target)<=cal.tolerance;$('temperature').textContent=estimated.toFixed(2);$('rawTemperature').textContent=t.toFixed(2)+' °C';$('offsetShown').textContent=formatOffset(correction);$('rangeWarning').textContent=(withinBand?'Dentro de banda DEMO':'Fuera de banda DEMO')+' ['+(cal.target-cal.tolerance).toFixed(1)+', '+(cal.target+cal.tolerance).toFixed(1)+'] °C · estimación lineal NO validada; NO valida el transporte.';$('readInfo').textContent='Recibido: '+now.toLocaleString('es-MX')+' · '+result.state+' · original '+msg;
+ $('sensorError').textContent='';if(record){lastValidTemperatureAt=Date.now();$('freshStatus').textContent='Lectura en vivo · recién recibida';}else{$('freshStatus').textContent='LECTURA INICIAL · pendiente de notificaciones';}const result=compensate(t),estimated=result.estimated,correction=result.correction,withinBand=estimated!==null&&Math.abs(estimated-cal.target)<=cal.tolerance;$('temperature').textContent=estimated.toFixed(2);$('rawTemperature').textContent=t.toFixed(2)+' °C';$('offsetShown').textContent=formatOffset(correction);$('rangeWarning').textContent=(withinBand?'Dentro de banda DEMO':'Fuera de banda DEMO')+' ['+(cal.target-cal.tolerance).toFixed(1)+', '+(cal.target+cal.tolerance).toFixed(1)+'] °C · estimación lineal NO validada; NO valida el transporte.';$('readInfo').textContent='Recibido: '+now.toLocaleString('es-MX')+' · '+result.state+' · original '+msg;
  if(record){plot.push({temperature:estimated,raw:t,time:now.getTime()});if(plot.length>60)plot.shift();draw();}
  if(record&&currentId){const s=db.sessions.find(x=>x.id===currentId);if(s){db.readings.push({session_id:s.id,medicine:s.medicine,lot:s.lot,time:now.toISOString(),temperature_c:t,temperatura_adquirida_c:t,temperature_compensada_c:estimated,temperatura_compensada_c:estimated,ajuste_c:correction,metodo_compensacion:cal.method,perfil_compensacion_id:profileId(),pendiente_m:cal.slope,desplazamiento_b_c:cal.intercept,puntos_perfil_json:'',segmento_interpolado:result.segment,nota_compensacion:cal.note,estado_compensacion:result.state,objetivo_demo_c:cal.target,banda_demo_mas_menos_c:cal.tolerance,en_banda_demo:withinBand?'SI':'NO'});if(save())render()}}
 }
@@ -105,7 +175,7 @@ function onDisconnect(){
   characteristic=null;connectedUi(false);
   if(manualDisconnect){linkMessage('Desconectado por el usuario');return}
   beginOutage('Pérdida de conexión BLE');
-  $('readInfo').textContent='Sin conexión BLE · última lectura conservada, no es lectura actual'; $('freshStatus').textContent='SIN CONEXIÓN · LECTURA HISTÓRICA';
+  $('readInfo').textContent='Sin conexión BLE · última lectura conservada, no es lectura actual'; $('freshStatus').textContent='Sin conexión · última lectura guardada';
   linkMessage('Se perdió la conexión BLE');
   // Conserva la sesión local y sus lecturas; no inventa mediciones faltantes.
   scheduleReconnect();
@@ -114,15 +184,15 @@ $('connect').onclick=async()=>{
   err('');if(!navigator.bluetooth){err('Bluetooth web no disponible. Usa Chrome Android o Bluefy iPhone en HTTPS.');return}
   manualDisconnect=false;clearRetry();reconnectAttempt=0;
   try{
-    if(device)device.removeEventListener('gattserverdisconnected',onDisconnect);
-    device=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:[SERVICE]});
-    device.addEventListener('gattserverdisconnected',onDisconnect);
+    const selected=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:[SERVICE]});
+    attachDevice(selected);
+    try{localStorage.setItem(AUTO_KEY,'yes')}catch{}
     await establishConnection();
   }catch(e){connectedUi(false);err('Fallo de conexión BLE: '+(e.message||String(e)));if(device){beginOutage('Fallo al conectar');scheduleReconnect()}}
 };
 $('reconnect').onclick=async()=>{
   if(!device)return;
-  manualDisconnect=false;clearRetry();reconnectAttempt=0;
+  manualDisconnect=false;try{localStorage.setItem(AUTO_KEY,'yes')}catch{};clearRetry();reconnectAttempt=0;
   if(reconnecting)return;
   reconnecting=true;
   try{await establishConnection();err('')}
@@ -130,12 +200,9 @@ $('reconnect').onclick=async()=>{
   finally{reconnecting=false}
   if(!device.gatt.connected)scheduleReconnect();
 };
-$('resume').onclick=async()=>{
-  err('');if(typeof navigator.bluetooth?.getDevices!=='function'){err('Este navegador no permite recuperar permisos BLE después de recargar. Pulsa Buscar dispositivos una sola vez; tu sesión y lecturas siguen guardadas.');return;}
-  try{const known=await navigator.bluetooth.getDevices();if(!known.length){err('No hay dispositivos autorizados guardados. Pulsa Buscar dispositivos BLE.');return;}device=known.find(d=>d.name==='Monitor_Temperatura')||known[0];device.addEventListener('gattserverdisconnected',onDisconnect);manualDisconnect=false;reconnectAttempt=0;await establishConnection()}catch(e){err('No se pudo recuperar conexión: '+(e.message||String(e)));if(device){beginOutage('Conexión no recuperada');scheduleReconnect()}}
-};
+$('resume').onclick=()=>recoverAuthorizedDevice({silent:false});
 $('disconnect').onclick=()=>{
-  manualDisconnect=true;clearRetry();reconnectAttempt=0;endOutage();
+  manualDisconnect=true;try{localStorage.setItem(AUTO_KEY,'no')}catch{};clearRetry();reconnectAttempt=0;endOutage();
   if(device?.gatt?.connected)device.gatt.disconnect();else onDisconnect();
 };
 // Detectar silencio de notificaciones sin confundirlo con desconexión confirmada.
@@ -155,4 +222,11 @@ $('sessionsCsv').onclick=()=>download('medicamentos_sesiones_'+new Date().toISOS
 $('outagesCsv').onclick=()=>download('medicamentos_interrupciones_'+new Date().toISOString().slice(0,10)+'.csv',[['sesion_id','inicio_iso','fin_iso','motivo'],...db.outages.map(o=>[o.session_id,o.start,o.end||'',o.reason])]);
 $('clear').onclick=()=>{if(!confirm('¿Eliminar todas las sesiones y lecturas guardadas en este navegador? Exporta antes si necesitas conservarlas.'))return;db={sessions:[],readings:[],outages:[],activeSessionId:null};currentId=null;outageStart=null;disconnectCount=0;plot=[];save();render();draw();updateOutage()};
 $('saveCal').onclick=()=>{err('');saveCalConfig()};loadCal();restore();render();draw();updateOutage();connectedUi(false);
+// Conexión sin selector al abrir la página, cuando ya existe permiso BLE.
+if(localStorage.getItem(AUTO_KEY)!=='no')recoverAuthorizedDevice({silent:true});
+document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState==='visible'&&!manualDisconnect&&localStorage.getItem(AUTO_KEY)!=='no'&&!device?.gatt?.connected){
+    if(device)scheduleReconnect();else recoverAuthorizedDevice({silent:true});
+  }
+});
 </script></body></html>
